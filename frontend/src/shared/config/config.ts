@@ -4,7 +4,7 @@ const BASE_URL = import.meta.env.PROD ? "https://qinpatients.m4site.ru/api" : "h
 
 const DEFAULT_DEPARTMENT: Department = "ТРАВМАТОЛОГИЯ";
 
-const DATE_INPUT_DELAY = 500;
+const DATE_INPUT_DELAY = 1000;
 
 const SUMMARY_UPDATE_INTERVAL = 15 * 1000;
 const PATIENT_INFO_UPDATE_INTERVAL = 30 * 1000;

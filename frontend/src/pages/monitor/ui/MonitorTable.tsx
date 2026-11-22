@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useNavigate } from "react-router";
 
@@ -7,50 +7,27 @@ import {
   ExtraInfoInpatient,
   ExtraInfoOutpatient,
   ExtraInfoPatient,
-  patientApi,
   PatientInfoResponse,
   SummaryResponse,
 } from "../../../entities/patient";
-import { DATE_INPUT_DELAY, SUMMARY_UPDATE_INTERVAL } from "../../../shared/config/config";
 import Department from "../../../shared/types/Department";
-import { ISODate } from "../../../shared/types/ISODateStrings";
 import { ContentOfTableContent, TableContent } from "../../../shared/types/TableContent";
 import Table from "../../../shared/ui/Table";
 import styles from "../../../shared/ui/Table.module.css";
 
 type MonitorTableProps = {
   department: Department;
-  diaryDate: ISODate;
+  summary: SummaryResponse[];
+  isLoading: boolean;
 };
 
-function MonitorTable({ department, diaryDate }: MonitorTableProps) {
-  const [summary, setSummary] = useState<SummaryResponse[]>([]);
+function MonitorTable({ department, summary, isLoading }: MonitorTableProps) {
   const [tableContent, setTableContent] = useState<TableContent<PatientInfoResponse & CaseDiseaseResponse>>({
     head: {},
     content: [],
   });
-  const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
-
-  const getSummary = useCallback(() => {
-    patientApi
-      .getSummary(department, diaryDate)
-      .then(setSummary)
-      .catch(console.warn)
-      .finally(() => setIsLoading(false));
-  }, [department, diaryDate]);
-
-  useEffect(() => {
-    const intervalId = setInterval(getSummary, SUMMARY_UPDATE_INTERVAL);
-    setIsLoading(true);
-    return () => clearInterval(intervalId);
-  }, [diaryDate, department, getSummary]);
-
-  useEffect(() => {
-    const timeoutId = setTimeout(getSummary, DATE_INPUT_DELAY);
-    return () => clearTimeout(timeoutId);
-  }, [diaryDate, getSummary]);
 
   useEffect(() => {
     setTableContent({

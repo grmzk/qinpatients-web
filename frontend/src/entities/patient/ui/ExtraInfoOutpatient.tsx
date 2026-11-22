@@ -42,9 +42,9 @@ function ExtraInfoOutpatient({ case_disease }: ExtraInfoOutpatientProps) {
                 <br />
                 {index + 1 + ") " + notice.date + " ПЕРЕДАНО:"}
                 <br />
-                {'"' + notice.where + '"'}
+                {'"' + notice.where?.toUpperCase() + '"'}
                 <br />
-                {notice.transmitted + " => " + notice.received}
+                {notice.transmitted?.toUpperCase() + " => " + notice.received?.toUpperCase()}
               </Fragment>
             ))}
           </>

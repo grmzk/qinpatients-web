@@ -1,7 +1,7 @@
 import { SyntheticEvent, useEffect } from "react";
 
 import { getDiaryToday, getDiaryYesterday } from "../lib/getDiaryIsoDate";
-import { ISODate, isISODate } from "../types/ISODateStrings";
+import { ISODate, isISODate, shiftISODate } from "../types/ISODateStrings";
 
 import styles from "./DateSelector.module.css";
 
@@ -54,6 +54,14 @@ function DateSelector({ diaryDate, setDiaryDate }: DateSelectorProps) {
         <button
           className={styles.dateButton}
           type="button"
+          name="prev"
+          onClick={() => setDiaryDate(shiftISODate(diaryDate, -1))}
+        >
+          ◄
+        </button>
+        <button
+          className={styles.dateButton}
+          type="button"
           name="yesterday"
           onClick={() => setDiaryDate(getDiaryYesterday())}
         >
@@ -61,6 +69,14 @@ function DateSelector({ diaryDate, setDiaryDate }: DateSelectorProps) {
         </button>
         <button className={styles.dateButton} type="button" name="today" onClick={() => setDiaryDate(getDiaryToday())}>
           сегодня
+        </button>
+        <button
+          className={styles.dateButton}
+          type="button"
+          name="next"
+          onClick={() => setDiaryDate(shiftISODate(diaryDate, 1))}
+        >
+          ►
         </button>
       </div>
     </div>

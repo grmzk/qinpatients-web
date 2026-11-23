@@ -16,7 +16,7 @@ from .utils import get_diary_today
 def get_summary(
     start_date: date,
     department: Union[str, None] = None,
-    surgery_all: bool = True,
+    surgery_all: bool = False,
 ) -> list[dict]:
     start_datetime = datetime(
         year=start_date.year,

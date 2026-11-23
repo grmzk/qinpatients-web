@@ -14,21 +14,33 @@ function PatientInfo({ patientInfo }: PatientInfoProps) {
       {patientInfo ? (
         <>
           <div className={styles.title}>Ф. И. О.</div>
-          <div className={styles.info}>{patientInfo.full_name}</div>
+          <div className={styles.info}>{patientInfo.full_name?.toUpperCase()}</div>
           <hr />
           <div className={styles.title}>Дата рождения</div>
           <div className={styles.info}>
             {formatToLocaleDate(patientInfo.birthday)} ({patientInfo.age})
           </div>
-          <hr />
-          <div className={styles.title}>Адрес</div>
-          <div className={styles.info}>{patientInfo.address}</div>
-          <hr />
-          <div className={styles.title}>Работа</div>
-          <div className={styles.info}>{patientInfo.workplace}</div>
-          <hr />
-          <div className={styles.title}>Дополнительная информация</div>
-          <div className={styles.info}>{patientInfo.extra_info}</div>
+          {!!patientInfo.address && (
+            <>
+              <hr />
+              <div className={styles.title}>Адрес</div>
+              <div className={styles.info}>{patientInfo.address?.toUpperCase()}</div>
+            </>
+          )}
+          {!!patientInfo.workplace && (
+            <>
+              <hr />
+              <div className={styles.title}>Работа</div>
+              <div className={styles.info}>{patientInfo.workplace?.toUpperCase()}</div>
+            </>
+          )}
+          {!!patientInfo.extra_info && (
+            <>
+              <hr />
+              <div className={styles.title}>Дополнительная информация</div>
+              <div className={styles.info}>{patientInfo.extra_info?.toUpperCase()}</div>
+            </>
+          )}
         </>
       ) : (
         <div className={styles.loading}>

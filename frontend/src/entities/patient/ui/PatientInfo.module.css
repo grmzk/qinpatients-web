@@ -2,7 +2,7 @@
     display: block;
     background-color: #d7d2cc;
     box-shadow: 10px 10px 10px rgba(0, 0, 0, .5);
-    padding: 1em 0.5em;
+    padding: 1em;
     margin-bottom: 1em;
     border: 1px solid #999999;
     font-family: inherit;
@@ -12,7 +12,6 @@
 .title {
     font-size: 0.9em;
     font-weight: bold;
-    text-decoration: underline;
     margin-bottom: 0.15em;
 }
 

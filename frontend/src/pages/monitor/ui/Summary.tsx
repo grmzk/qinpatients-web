@@ -11,6 +11,11 @@ type SummaryProps = {
 };
 
 function Summary({ department, summary, isLoading }: SummaryProps) {
+  function isDepartmentSummary() {
+    return !["РЕАН ЗАЛ", "ВСЕ ОТДЕЛЕНИЯ"].includes(department);
+  }
+
+  let inpatientsAll = 0;
   let inpatientsOwn = 0;
   let inpatientsOther = 0;
   let inpatientsFromOther = 0;
@@ -21,6 +26,7 @@ function Summary({ department, summary, isLoading }: SummaryProps) {
 
   summary?.forEach(({ case_disease }) => {
     if (case_disease.is_reanimation) reanimationHoles += 1;
+    if (case_disease.is_inpatient) inpatientsAll += 1;
     if (case_disease.result === "УМЕР В РЕАН ЗАЛЕ") reanimationHoleDeaths += 1;
     if (case_disease.result === "ДАННЫЕ ОБ ИСХОДЕ НЕ ПЕРЕДАНЫ В РЕГИСТРАТУРУ") noDataTransmitted += 1;
     if (case_disease.result === "РЕГИСТРАТУРОЙ НЕ ЗАПОЛНЕНО ДВИЖЕНИЕ") missedMoves += 1;
@@ -34,7 +40,7 @@ function Summary({ department, summary, isLoading }: SummaryProps) {
       {!isLoading && summary ? (
         <>
           <div className={styles.title}>Сводка</div>
-          {!["РЕАН ЗАЛ", "ВСЕ ОТДЕЛЕНИЯ"].includes(department) && (
+          {isDepartmentSummary() ? (
             <>
               <div className={styles.info}>
                 <div className={styles.label}>Всего обращений</div>
@@ -55,17 +61,28 @@ function Summary({ department, summary, isLoading }: SummaryProps) {
                 <div className={styles.label}>- к другим</div>
                 <div className={styles.value}>{inpatientsOther}</div>
               </div>
+            </>
+          ) : (
+            <>
               <div className={styles.info}>
-                <div className={styles.label}>Реан зал</div>
-                <div className={styles.value}>{reanimationHoles}</div>
+                <div className={styles.label}>Всего обращений</div>
+                <div className={styles.value}>{summary.length}</div>
               </div>
               <div className={styles.info}>
-                <div className={styles.label}>Умерло в реан зале</div>
-                <div className={styles.value}>{reanimationHoleDeaths}</div>
+                <div className={styles.label}>Госпитализации</div>
+                <div className={styles.value}>{inpatientsAll}</div>
               </div>
-              <hr />
             </>
           )}
+          <div className={styles.info}>
+            <div className={styles.label}>Реан зал</div>
+            <div className={styles.value}>{reanimationHoles}</div>
+          </div>
+          <div className={styles.info}>
+            <div className={styles.label}>Умерло в реан зале</div>
+            <div className={styles.value}>{reanimationHoleDeaths}</div>
+          </div>
+          <hr />
           <div className={styles.info}>
             <div className={styles.label}>Не передано в регистратуру</div>
             <div className={styles.value}>{noDataTransmitted}</div>

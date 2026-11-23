@@ -89,6 +89,7 @@ tr.extraInfoSelectedRow > td {
   padding: 1em;
   padding-top: 0.25em;
   border-top: 1px solid #304352;
+  user-select: text;
 }
 
 .extraInfoContent > div u {

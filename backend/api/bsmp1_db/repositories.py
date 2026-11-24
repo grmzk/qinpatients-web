@@ -1,8 +1,9 @@
+import datetime
 import re
-from datetime import date, datetime, timedelta
-from typing import Union
 
 from .adapters import (
+    PatientCase,
+    get_inpatients_data,
     get_last_case_disease_data,
     get_patient_data,
     get_patient_history_data,
@@ -14,18 +15,15 @@ from .utils import get_diary_today
 
 
 def get_summary(
-    start_date: date,
-    department: Union[str, None] = None,
+    start_date: datetime.date,
+    department: str | None = None,
     surgery_all: bool = False,
 ) -> list[dict]:
-    start_datetime = datetime(
-        year=start_date.year,
-        month=start_date.month,
-        day=start_date.day,
-        hour=8,
-        minute=0,
+    start_datetime = datetime.datetime.combine(
+        start_date,
+        datetime.time(8, 0),
     )
-    end_datetime = start_datetime + timedelta(days=1)
+    end_datetime = start_datetime + datetime.timedelta(days=1)
     pattern_surgery = re.compile(r"^.* ХИРУРГИЯ$")
     summary_data = get_summary_data(start_datetime, end_datetime)
     summary = []
@@ -66,6 +64,37 @@ def get_summary(
     return summary
 
 
+def get_inpatients(
+    date: datetime.date,
+    department: str | None = None,
+) -> list[PatientCase]:
+    start_datetime = datetime.datetime.combine(
+        date,
+        datetime.time(8, 0),
+    )
+    end_datetime = start_datetime + datetime.timedelta(days=1)
+    inpatients_data = get_inpatients_data(start_datetime, end_datetime)
+    if not department or department == "ВСЕ ОТДЕЛЕНИЯ":
+        return inpatients_data
+
+    inpatients = []
+    for item in inpatients_data:
+        case_disease = item["case_disease"]
+        for movement in case_disease.movements:
+            if (
+                movement.department == department
+                and movement.income_date
+                and movement.income_date <= start_datetime
+                and (
+                    not movement.outcome_date
+                    or movement.outcome_date > end_datetime
+                )
+            ):
+                inpatients.append(item)
+                break
+    return inpatients
+
+
 def get_patient(patient_id: int) -> Patient | None:
     patient_data = get_patient_data(patient_id)
     return patient_data[0]["patient"] if patient_data else None
@@ -85,8 +114,8 @@ def get_patient_history(patient_id: int) -> dict | None:
 
 def search(
     fullname: str,
-    start_date: datetime,
-    end_date: datetime,
+    start_date: datetime.datetime,
+    end_date: datetime.datetime,
     department: str | None = None,
 ) -> list[dict]:
     return get_search_data(

@@ -6,6 +6,7 @@ from rest_framework.views import APIView
 
 from ..bsmp1_db.exceptions import FirebirdException
 from ..bsmp1_db.repositories import (
+    get_inpatients,
     get_patient,
     get_patient_history,
     get_summary,
@@ -42,6 +43,39 @@ class GetSummaryView(APIView):
                 "case_disease": item["case_disease"].as_dict(),
             }
             for item in summary
+        ]
+        return Response(data=data, status=status.HTTP_200_OK)
+
+
+class GetInpatientsView(APIView):
+    """
+    Returns inpatient patients at date.
+    Need two url-query params:
+        ?department=<department>
+        &date=<date in YYYY-MM-DD format>
+    """
+
+    http_method_names = ["get"]
+
+    @staticmethod
+    def get(request):
+        start_date = date.fromisoformat(
+            request.query_params.get("date", datetime.now().date().isoformat())
+        )
+        department = request.query_params.get("department")
+        try:
+            inpatients = get_inpatients(start_date, department)
+        except FirebirdException:
+            return Response(
+                data={"error": "BSMP №1 DB is not available"},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+        data = [
+            {
+                "patient": item["patient"].as_dict(start_date),
+                "case_disease": item["case_disease"].as_dict(),
+            }
+            for item in inpatients
         ]
         return Response(data=data, status=status.HTTP_200_OK)
 

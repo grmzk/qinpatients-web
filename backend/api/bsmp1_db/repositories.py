@@ -84,10 +84,10 @@ def get_inpatients(
             if (
                 movement.department == department
                 and movement.income_date
-                and movement.income_date <= start_datetime
+                and movement.income_date <= end_datetime
                 and (
                     not movement.outcome_date
-                    or movement.outcome_date > end_datetime
+                    or movement.outcome_date > start_datetime
                 )
             ):
                 inpatients.append(item)

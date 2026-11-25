@@ -1,4 +1,4 @@
-from datetime import date, datetime
+import datetime
 
 from rest_framework import status
 from rest_framework.response import Response
@@ -26,8 +26,10 @@ class GetSummaryView(APIView):
 
     @staticmethod
     def get(request):
-        start_date = date.fromisoformat(
-            request.query_params.get("date", datetime.now().date().isoformat())
+        start_date = datetime.date.fromisoformat(
+            request.query_params.get(
+                "date", datetime.datetime.now().date().isoformat()
+            )
         )
         department = request.query_params.get("department")
         try:
@@ -59,12 +61,14 @@ class GetInpatientsView(APIView):
 
     @staticmethod
     def get(request):
-        start_date = date.fromisoformat(
-            request.query_params.get("date", datetime.now().date().isoformat())
+        date = datetime.date.fromisoformat(
+            request.query_params.get(
+                "date", datetime.datetime.now().date().isoformat()
+            )
         )
         department = request.query_params.get("department")
         try:
-            inpatients = get_inpatients(start_date, department)
+            inpatients = get_inpatients(date, department)
         except FirebirdException:
             return Response(
                 data={"error": "BSMP №1 DB is not available"},
@@ -72,8 +76,11 @@ class GetInpatientsView(APIView):
             )
         data = [
             {
-                "patient": item["patient"].as_dict(start_date),
+                "patient": item["patient"].as_dict(date),
                 "case_disease": item["case_disease"].as_dict(),
+                "current_movement": item[
+                    "case_disease"
+                ].get_movement_at_date_as_dict(date),
             }
             for item in inpatients
         ]
@@ -161,10 +168,12 @@ class SearchView(APIView):
         ):
             return Response(status=status.HTTP_400_BAD_REQUEST)
         try:
-            start_date = date.fromisoformat(
+            start_date = datetime.date.fromisoformat(
                 request.query_params.get("start_date")
             )
-            end_date = date.fromisoformat(request.query_params.get("end_date"))
+            end_date = datetime.date.fromisoformat(
+                request.query_params.get("end_date")
+            )
         except ValueError:
             return Response(status=status.HTTP_400_BAD_REQUEST)
         family = request.query_params.get("family", "").upper()

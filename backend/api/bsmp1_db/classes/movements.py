@@ -13,6 +13,8 @@ class Movement:
     outcome_date: datetime | None
 
     def __post_init__(self):
+        self.department = self.department.upper()
+        self.bed_type = self.__get_bed_type()
         self.income_date = (
             self.income_date
             if self.income_date and self.income_date.year != 1
@@ -24,8 +26,8 @@ class Movement:
             else None
         )
 
-    def get_bed_type(self) -> str:
-        return BED_TYPES.get(self.bed_type) or self.bed_type
+    def __get_bed_type(self) -> str:
+        return BED_TYPES.get(self.bed_type).upper() or self.bed_type.upper()
 
     def get_income_date(self) -> str | None:
         if not self.income_date:
@@ -40,7 +42,7 @@ class Movement:
     def as_dict(self):
         return {
             "department": self.department,
-            "bed_type": self.get_bed_type(),
+            "bed_type": self.bed_type,
             "income_date": self.get_income_date(),
             "outcome_date": self.get_outcome_date(),
         }

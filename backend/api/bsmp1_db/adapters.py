@@ -410,13 +410,19 @@ def get_inpatients_data(
     end_datetime: datetime.datetime,
 ) -> list[PatientCase]:
     where = (
-        "(stat_card.d_vip >= ? OR stat_card.d_vip IS NULL) "
-        "AND main_card.d_out < ?"
+        "(stat_card.d_vip > ? "
+        "   OR stat_card.d_vip IS NULL "
+        "   OR stat_card.d_vip < ?) "
+        "AND main_card.d_out <= ?"
     )
     return get_from_db(
         where=where,
         order_by="main_card.id",
-        params=[start_datetime, end_datetime],
+        params=[
+            start_datetime,
+            datetime.datetime(year=1900, month=1, day=1),
+            end_datetime,
+        ],
         cache_ttl=CACHE_TTL_LONG,
         join_stat_card_inner=True,
     )

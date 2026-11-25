@@ -1,6 +1,7 @@
+import datetime
 import re
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from enum import Flag, auto
 from typing import Union
 
 from ..constants import (
@@ -17,11 +18,22 @@ from .notices import Notice
 from .surgeries import Surgery
 
 
+class MovementStatus(Flag):
+    NOT_MOVED = auto()
+    ADMITTED = auto()
+    DISCHARGED = auto()
+    DEATH = auto()
+    MOVED_FROM_BED_TYPE = auto()
+    MOVED_TO_BED_TYPE = auto()
+    MOVED_FROM_DEPARTMENT = auto()
+    MOVED_TO_DEPARTMENT = auto()
+
+
 @dataclass
 class CaseDisease:
     card_id: int
-    admission_income_date: datetime
-    admission_outcome_date: datetime
+    admission_income_date: datetime.datetime
+    admission_outcome_date: datetime.datetime
     admission_department: str
     reanimation_hole: str
     incoming_diagnosis: str
@@ -36,7 +48,7 @@ class CaseDisease:
     surgeries: list[Surgery]
     inpatient_diagnosis: list[DiagnosisMkb]
     notices: list[Notice]
-    inpatient_outcome_date: datetime
+    inpatient_outcome_date: datetime.datetime
     inpatient_result: str
     inpatient_doctor: str
     trauma_type: str
@@ -83,7 +95,8 @@ class CaseDisease:
         ):
             return False
         if self.is_reanimation_hole() and (
-            (self.admission_income_date + timedelta(hours=2)) > datetime.now()
+            (self.admission_income_date + datetime.timedelta(hours=2))
+            > datetime.datetime.now()
         ):
             return True
         return self.status == STATUS_PROCESSING
@@ -138,7 +151,9 @@ class CaseDisease:
 
     def get_admission_result(self) -> str:
         if self.is_processing():
-            exam_duration = datetime.now() - self.admission_income_date
+            exam_duration = (
+                datetime.datetime.now() - self.admission_income_date
+            )
             hours = int(exam_duration.total_seconds() // 3600)
             minutes = int(exam_duration.total_seconds() % 3600 // 60)
             if hours < 0:
@@ -184,6 +199,75 @@ class CaseDisease:
             else 0
         )
 
+    def get_movement_at_date_as_dict(self, date: datetime.date):
+        start_datetime = datetime.datetime.combine(
+            date,
+            datetime.time(8, 0),
+        )
+        end_datetime = start_datetime + datetime.timedelta(days=1)
+        movements = self.movements
+        current_movement_id = 0
+        current_movement: Movement | None = None
+        for i, movement in enumerate(movements):
+            if (
+                movement.income_date
+                and movement.income_date <= end_datetime
+                and (
+                    not movement.outcome_date
+                    or movement.outcome_date > start_datetime
+                )
+            ):
+                current_movement_id = i
+                current_movement = movement
+                # break
+        extended_status = "БЕЗ ДВИЖЕНИЯ"
+        status = MovementStatus.NOT_MOVED
+        if start_datetime < current_movement.income_date <= end_datetime:
+            if not current_movement_id:
+                extended_status = "ПОСТУПИЛ"
+                status = MovementStatus.ADMITTED
+            else:
+                prev_movement = movements[current_movement_id - 1]
+                extended_status = (
+                    f"{prev_movement.department} "
+                    f"[{prev_movement.bed_type}] => "
+                    f"{current_movement.department} "
+                    f"[{current_movement.bed_type}]"
+                )
+                status = (
+                    MovementStatus.MOVED_FROM_BED_TYPE
+                    if current_movement.department == prev_movement.department
+                    else MovementStatus.MOVED_FROM_DEPARTMENT
+                )
+        if current_movement.outcome_date and (
+            start_datetime < current_movement.outcome_date <= end_datetime
+        ):
+            if current_movement_id == len(movements) - 1:
+                extended_status = self.inpatient_result
+                status = (
+                    MovementStatus.DEATH
+                    if self.is_inpatient_death()
+                    else MovementStatus.DISCHARGED
+                )
+            elif current_movement_id < len(movements) - 1:
+                next_movement = movements[current_movement_id + 1]
+                extended_status = (
+                    f"{current_movement.department} "
+                    f"[{current_movement.bed_type}] => "
+                    f"{next_movement.department} "
+                    f"[{next_movement.bed_type}]"
+                )
+                status = (
+                    MovementStatus.MOVED_TO_BED_TYPE
+                    if current_movement.department == next_movement.department
+                    else MovementStatus.MOVED_TO_DEPARTMENT
+                )
+        return {
+            "status": status.name,
+            "extended_status": extended_status,
+            "bed_type": current_movement.bed_type,
+        }
+
     def as_dict(self):
         return {
             "card_id": self.card_id,
@@ -208,7 +292,7 @@ class CaseDisease:
             "outpatient_id": self.get_outpatient_id(),
             "inpatient_id": self.get_inpatient_id(),
             "inpatient_department": self.inpatient_department or "",
-            "doctor": self.admission_doctor or "",
+            "doctor": self.admission_doctor.title() or "",
             "result": self.get_admission_result(),
             "is_reanimation": self.is_reanimation_hole(),
             "is_outcome": self.is_outcome(),

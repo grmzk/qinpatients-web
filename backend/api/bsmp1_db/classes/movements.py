@@ -13,7 +13,7 @@ class Movement:
     outcome_date: datetime | None
 
     def __post_init__(self):
-        self.department = self.department.upper()
+        self.department = self.department.upper() if self.department else ""
         self.bed_type = self.__get_bed_type()
         self.income_date = (
             self.income_date
@@ -27,7 +27,9 @@ class Movement:
         )
 
     def __get_bed_type(self) -> str:
-        return BED_TYPES.get(self.bed_type).upper() or self.bed_type.upper()
+        return BED_TYPES.get(self.bed_type, "").upper() or (
+            self.bed_type.upper() if self.bed_type else ""
+        )
 
     def get_income_date(self) -> str | None:
         if not self.income_date:

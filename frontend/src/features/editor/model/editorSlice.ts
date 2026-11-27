@@ -510,6 +510,7 @@ const initialState: EditorState = {
         doctor: "Поздеев Максим Владимирович",
         result: "ГОСПИТАЛИЗАЦИЯ [ТРАВМАТОЛОГИЯ]",
         is_reanimation: false,
+        is_reanimation_death: false,
         is_outcome: true,
         is_inpatient: true,
         trauma_type: null,

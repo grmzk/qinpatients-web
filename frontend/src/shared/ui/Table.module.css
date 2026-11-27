@@ -33,6 +33,16 @@ tr.extraInfoSelectedRow > td {
   color: #aa0000;
 }
 
+.discharged {
+  color: #000;
+  background-color: #8a8f93;
+}
+
+.death {
+  color: #fff;
+  background-color: #000;
+}
+
 .processing {
   background-color: white;
 }

@@ -120,7 +120,7 @@ class CaseDisease:
             and self.admission_diagnosis
             and self.is_inpatient()
             and (len(self.movements) == 1)
-            and (self.movements[0].get_bed_type() == "РЕАН ЗАЛ")
+            and (self.movements[0].bed_type == "РЕАН ЗАЛ")
             and not self.movements[0].get_outcome_date()
         )
 
@@ -130,7 +130,7 @@ class CaseDisease:
             and self.admission_diagnosis
             and self.is_inpatient()
             and (len(self.movements) == 1)
-            and (self.movements[0].get_bed_type() == "РЕАН ЗАЛ")
+            and (self.movements[0].bed_type == "РЕАН ЗАЛ")
             and self.movements[0].get_outcome_date()
         )
 
@@ -199,7 +199,11 @@ class CaseDisease:
             else 0
         )
 
-    def get_movement_at_date_as_dict(self, date: datetime.date):
+    def get_movement_at_date_as_dict(
+        self,
+        date: datetime.date,
+        department: str,
+    ):
         start_datetime = datetime.datetime.combine(
             date,
             datetime.time(8, 0),
@@ -210,7 +214,9 @@ class CaseDisease:
         current_movement: Movement | None = None
         for i, movement in enumerate(movements):
             if (
-                movement.income_date
+                movement.department
+                and movement.department.upper() == department.upper()
+                and movement.income_date
                 and movement.income_date <= end_datetime
                 and (
                     not movement.outcome_date
@@ -239,6 +245,8 @@ class CaseDisease:
                     if current_movement.department == prev_movement.department
                     else MovementStatus.MOVED_FROM_DEPARTMENT
                 )
+                if prev_movement.bed_type == "РЕАН ЗАЛ":
+                    status = MovementStatus.ADMITTED
         if current_movement.outcome_date and (
             start_datetime < current_movement.outcome_date <= end_datetime
         ):
@@ -263,9 +271,10 @@ class CaseDisease:
                     else MovementStatus.MOVED_TO_DEPARTMENT
                 )
         return {
-            "status": status.name,
-            "extended_status": extended_status,
-            "bed_type": current_movement.bed_type,
+            "current_department": current_movement.department,
+            "current_bed_type": current_movement.bed_type,
+            "current_status": status.name,
+            "current_extended_status": extended_status,
         }
 
     def as_dict(self):
@@ -292,9 +301,12 @@ class CaseDisease:
             "outpatient_id": self.get_outpatient_id(),
             "inpatient_id": self.get_inpatient_id(),
             "inpatient_department": self.inpatient_department or "",
-            "doctor": self.admission_doctor.title() or "",
+            "doctor": (
+                self.admission_doctor.title() if self.admission_doctor else ""
+            ),
             "result": self.get_admission_result(),
             "is_reanimation": self.is_reanimation_hole(),
+            "is_reanimation_death": self.is_reanimation_hole_death(),
             "is_outcome": self.is_outcome(),
             "is_inpatient": self.is_inpatient(),
             "trauma_type": self.trauma_type,

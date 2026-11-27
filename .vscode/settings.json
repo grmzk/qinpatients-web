@@ -23,5 +23,6 @@
         { "condition": "name === 'shared'", "priority": 995 }
       ]
     }
-  ]
+  ],
+  "pylint.args": ["--rcfile=${workspaceFolder}/backend/pyproject.toml"]
 }

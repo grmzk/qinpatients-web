@@ -20,5 +20,5 @@ class Surgery:
             "title": self.title or "",
             "date": self.get_date() or "",
             "department": self.department or "",
-            "doctor": self.doctor.title() or "",
+            "doctor": self.doctor.title() if self.doctor else "",
         }

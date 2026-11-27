@@ -59,6 +59,9 @@ function MonitorTable({ department, summary, isLoading }: MonitorTableProps) {
               classList.push(styles.fromOtherDepartment);
             }
           }
+          if (case_disease.is_reanimation_death) {
+            classList.push(styles.death);
+          }
           content.push({
             data: { ...patient, ...case_disease },
             classList: classList,

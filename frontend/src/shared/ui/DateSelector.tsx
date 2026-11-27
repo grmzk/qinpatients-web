@@ -8,9 +8,10 @@ import styles from "./DateSelector.module.css";
 type DateSelectorProps = {
   diaryDate: ISODate;
   setDiaryDate: (diaryDate: ISODate) => void;
+  title?: string;
 };
 
-function DateSelector({ diaryDate, setDiaryDate }: DateSelectorProps) {
+function DateSelector({ diaryDate, setDiaryDate, title = "Дата дежурства" }: DateSelectorProps) {
   useEffect(() => {
     const dateButtons = document.querySelectorAll(`.${styles.dateButton}`);
     dateButtons.forEach((button: Element) => {
@@ -39,7 +40,7 @@ function DateSelector({ diaryDate, setDiaryDate }: DateSelectorProps) {
   return (
     <div className={styles.dateSelectorContainer}>
       <label htmlFor="diaryDate">
-        Дата дежурства:&nbsp;
+        {title + ":"}&nbsp;
         <input
           id="diaryDate"
           className={styles.diaryDateInput}

@@ -7,3 +7,4 @@ export type { default as CaseDiseaseResponse } from "./model/CaseDiseaseResponse
 export type { default as PatientHistoryResponse } from "./model/PatientHistoryResponse";
 export type { default as PatientInfoResponse } from "./model/PatientInfoResponse";
 export type { default as SummaryResponse } from "./model/SummaryResponse";
+export type { default as InpatientsResponse } from "./model/InpatientsResponse";

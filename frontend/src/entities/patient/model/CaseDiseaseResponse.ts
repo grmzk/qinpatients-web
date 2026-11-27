@@ -40,6 +40,7 @@ type CaseDiseaseResponse = {
   doctor: string;
   result: string;
   is_reanimation: boolean;
+  is_reanimation_death: boolean;
   is_outcome: boolean;
   is_inpatient: boolean;
   trauma_type: string | null;

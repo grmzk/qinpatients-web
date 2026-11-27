@@ -1,6 +1,7 @@
 import { RouteObject, RouterProvider, createBrowserRouter } from "react-router";
 
 import Editor from "../../pages/editor";
+import Inpatients from "../../pages/inpatients";
 import Login from "../../pages/login";
 import Monitor from "../../pages/monitor";
 import NotFound from "../../pages/not-found";
@@ -45,6 +46,10 @@ function AuthRoutes() {
                   Component: PatientHistory,
                 },
               ],
+            },
+            {
+              path: "inpatients",
+              Component: Inpatients,
             },
             {
               path: "search",

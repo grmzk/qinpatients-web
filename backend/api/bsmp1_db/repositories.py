@@ -74,8 +74,8 @@ def get_inpatients(
     )
     end_datetime = start_datetime + datetime.timedelta(days=1)
     inpatients_data = get_inpatients_data(start_datetime, end_datetime)
-    if not department or department == "ВСЕ ОТДЕЛЕНИЯ":
-        return inpatients_data
+    # if not department or department == "ВСЕ ОТДЕЛЕНИЯ":
+    #     return inpatients_data
 
     inpatients = []
     for item in inpatients_data:
@@ -102,9 +102,7 @@ def get_patient(patient_id: int) -> Patient | None:
 
 def get_patient_history(patient_id: int) -> dict | None:
     patient_history_data = get_patient_history_data(patient_id)
-    history = []
-    for item in patient_history_data:
-        history.append(item["case_disease"])
+    history = [item["case_disease"] for item in patient_history_data]
     return (
         {"patient": patient_history_data[0]["patient"], "history": history}
         if history

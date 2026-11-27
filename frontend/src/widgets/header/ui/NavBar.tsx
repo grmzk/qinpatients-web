@@ -23,6 +23,9 @@ function NavBar() {
       <NavLink to="">
         <button>Монитор</button>
       </NavLink>
+      <NavLink to="inpatients">
+        <button>Стационар</button>
+      </NavLink>
       <NavLink to="search">
         <button>Поиск</button>
       </NavLink>

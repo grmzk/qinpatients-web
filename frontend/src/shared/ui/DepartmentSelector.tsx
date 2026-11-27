@@ -1,5 +1,3 @@
-import { useCallback, useEffect, useState } from "react";
-
 import DEPARTMENTS from "../config/departments";
 import Department, { isDepartment } from "../types/Department";
 
@@ -9,6 +7,7 @@ type DepartmentSelectorProps = {
   selectedDepartment: Department;
   setSelectedDepartment: (department: Department) => void;
   slim?: boolean;
+  excluded?: Department[];
 };
 
 type DepartmentRow = {
@@ -16,28 +15,22 @@ type DepartmentRow = {
   selected: boolean;
 };
 
-function DepartmentSelector({ selectedDepartment, setSelectedDepartment, slim = false }: DepartmentSelectorProps) {
-  const getDepartmentRows = useCallback(() => {
-    return DEPARTMENTS.map((department: Department): DepartmentRow => {
+function DepartmentSelector({
+  selectedDepartment,
+  setSelectedDepartment,
+  slim = false,
+  excluded = [],
+}: DepartmentSelectorProps) {
+  const departmentRows = DEPARTMENTS.filter((department: Department) => !excluded.includes(department)).map(
+    (department: Department): DepartmentRow => {
       return { name: department, selected: department === selectedDepartment };
-    });
-  }, [selectedDepartment]);
-
-  const [departmentRows, setDepartmentRows] = useState<DepartmentRow[]>(getDepartmentRows());
-
-  useEffect(() => {
-    setDepartmentRows(getDepartmentRows());
-  }, [getDepartmentRows]);
+    }
+  );
 
   function handleSelectDepartment(department: Department) {
     if (department === selectedDepartment) {
       return;
     }
-    setDepartmentRows(
-      departmentRows.map((departmentRow): DepartmentRow => {
-        return { ...departmentRow, selected: departmentRow.name === department };
-      })
-    );
     setSelectedDepartment(department);
   }
 

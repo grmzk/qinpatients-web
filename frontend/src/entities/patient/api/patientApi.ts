@@ -3,6 +3,7 @@ import { BASE_URL } from "../../../shared/config/config";
 import Department from "../../../shared/types/Department";
 import { ISODate } from "../../../shared/types/ISODateStrings";
 import { SearchQuery } from "../../../shared/types/SearchQuery";
+import InpatientsResponse from "../model/InpatientsResponse";
 import PatientHistoryResponse from "../model/PatientHistoryResponse";
 import PatientInfoResponse from "../model/PatientInfoResponse";
 import SummaryResponse from "../model/SummaryResponse";
@@ -12,6 +13,10 @@ const adapter = new ApiAdapter(BASE_URL);
 const patientApi = {
   async getSummary(department: Department, date: ISODate): Promise<SummaryResponse[]> {
     return await adapter.get(`/get_summary?department=${department}&date=${date}`);
+  },
+
+  async getInpatients(department: Department, date: ISODate): Promise<InpatientsResponse[]> {
+    return await adapter.get(`/get_inpatients?department=${department}&date=${date}`);
   },
 
   async getPatientInfo(patientId: number): Promise<PatientInfoResponse> {

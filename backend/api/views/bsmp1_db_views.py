@@ -67,6 +67,11 @@ class GetInpatientsView(APIView):
             )
         )
         department = request.query_params.get("department")
+        if not department:
+            return Response(
+                data={"error": "Required parameter `department` is missing!"},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
         try:
             inpatients = get_inpatients(date, department)
         except FirebirdException:
@@ -80,7 +85,10 @@ class GetInpatientsView(APIView):
                 "case_disease": item["case_disease"].as_dict(),
                 "current_movement": item[
                     "case_disease"
-                ].get_movement_at_date_as_dict(date),
+                ].get_movement_at_date_as_dict(
+                    date,
+                    department,
+                ),
             }
             for item in inpatients
         ]

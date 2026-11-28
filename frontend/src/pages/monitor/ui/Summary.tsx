@@ -30,9 +30,24 @@ function Summary({ department, summary, isLoading }: SummaryProps) {
     if (case_disease.result === "УМЕР В РЕАН ЗАЛЕ") reanimationHoleDeaths += 1;
     if (case_disease.result === "ДАННЫЕ ОБ ИСХОДЕ НЕ ПЕРЕДАНЫ В РЕГИСТРАТУРУ") noDataTransmitted += 1;
     if (case_disease.result === "РЕГИСТРАТУРОЙ НЕ ЗАПОЛНЕНО ДВИЖЕНИЕ") missedMoves += 1;
-    if (case_disease.is_inpatient && case_disease.inpatient_department === department) inpatientsOwn += 1;
-    if (case_disease.is_inpatient && case_disease.department !== department) inpatientsFromOther += 1;
-    if (case_disease.is_inpatient && case_disease.inpatient_department !== department) inpatientsOther += 1;
+    if (
+      case_disease.is_inpatient &&
+      case_disease.department === department &&
+      case_disease.inpatient_department === department
+    )
+      inpatientsOwn += 1;
+    if (
+      case_disease.is_inpatient &&
+      case_disease.department !== department &&
+      case_disease.inpatient_department === department
+    )
+      inpatientsFromOther += 1;
+    if (
+      case_disease.is_inpatient &&
+      case_disease.department === department &&
+      case_disease.inpatient_department !== department
+    )
+      inpatientsOther += 1;
   });
 
   return (

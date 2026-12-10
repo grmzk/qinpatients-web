@@ -37,4 +37,33 @@ describe("Table", () => {
     userEvent.dblClick(cell);
     expect(onDoubleClick).toHaveBeenCalledTimes(1);
   });
+
+  it("sorts Russian date-times chronologically in both directions", () => {
+    render(
+      <Table
+        title="Table"
+        helpMessage=""
+        noDataMessage="No data"
+        isLoading={false}
+        tableContent={{
+          head: { Date: "date" },
+          content: [
+            { data: { date: "02.01.2025 09:00" } },
+            { data: { date: "31.12.2024 12:00" } },
+            { data: { date: "02.01.2025 08:00" } },
+          ],
+        }}
+      />
+    );
+
+    const dates = () =>
+      screen
+        .getAllByRole("row")
+        .slice(1)
+        .map((row) => row.querySelectorAll("td")[1].textContent);
+    expect(dates()).toEqual(["31.12.2024 12:00", "02.01.2025 08:00", "02.01.2025 09:00"]);
+
+    fireEvent.click(screen.getByText(/Date/));
+    expect(dates()).toEqual(["02.01.2025 09:00", "02.01.2025 08:00", "31.12.2024 12:00"]);
+  });
 });

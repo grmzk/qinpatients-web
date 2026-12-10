@@ -52,6 +52,14 @@ services:
     ports:
       - "6379:6379"
     restart: always
+    volumes:
+      - redis_data:/data
+    command: >
+      redis-server
+        --maxmemory 100mb
+        --maxmemory-policy allkeys-lru
+        --appendonly no
+        --save ""
 
   # nginx:
   #   image: nginx:1.26.0-alpine
@@ -71,3 +79,4 @@ volumes:
   static_value:
   media_value:
   db_data:
+  redis_data:

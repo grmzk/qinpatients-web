@@ -2,6 +2,7 @@ import { Fragment, ReactElement, useEffect, useState } from "react";
 
 import formatToLocaleDate from "../lib/formatToLocaleDate";
 import { isISODate, isISODateTime } from "../types/ISODateStrings";
+import { isRuDateTime, parseRuDateTime } from "../types/RuDateStrings";
 import { TableContent } from "../types/TableContent";
 
 import Loader from "./Loader";
@@ -34,6 +35,11 @@ function Table({ title, tableContent, helpMessage, noDataMessage, isLoading = fa
     const content = [...tableContent.content];
     const key = tableContent.head[orderBy];
     content.sort((a, b) => {
+      if (isRuDateTime(a.data[key]) && isRuDateTime(b.data[key])) {
+        const date1 = parseRuDateTime(a.data[key]);
+        const date2 = parseRuDateTime(b.data[key]);
+        return date1.getTime() - date2.getTime();
+      }
       if (typeof a.data[key] === "string") {
         if (a.data[key].match(/^\d+ (лет)?(года?)?$/)) {
           return parseInt(a.data[key]) - parseInt(b.data[key]);

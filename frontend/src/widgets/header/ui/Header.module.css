@@ -37,10 +37,9 @@
   display: inline-block;
   height: 0.65em;
   font-size: 0.65em;
-  font-weight: bold;
-  text-shadow: black 1px 1px 1px;
+  font-weight: normal;
+  /* text-shadow: black 1px 1px 1px; */
   color: #5a6771;
-  text-align: right;
   align-self: flex-end;
 }
 
@@ -55,6 +54,7 @@
   font-weight: bold;
   text-shadow: black 1px 1px 1px;
   color: #5a6771;
+  padding-bottom: 0.2em;
 }
 
 @media (max-width: 1000px) {

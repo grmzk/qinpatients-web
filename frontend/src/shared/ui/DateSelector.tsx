@@ -1,6 +1,7 @@
 import { SyntheticEvent, useEffect } from "react";
 
 import { getDiaryToday, getDiaryYesterday } from "../lib/getDiaryIsoDate";
+import { reloadWithCacheClear } from "../lib/reloadWithCacheClear";
 import { ISODate, isISODate, shiftISODate } from "../types/ISODateStrings";
 
 import styles from "./DateSelector.module.css";
@@ -12,6 +13,42 @@ type DateSelectorProps = {
 };
 
 function DateSelector({ diaryDate, setDiaryDate, title = "Дата дежурства" }: DateSelectorProps) {
+  useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    function scheduleNextUpdate(): void {
+      const now = new Date();
+      const nextUpdate = new Date(now);
+      nextUpdate.setHours(8, 0, 0, 0);
+      if (nextUpdate <= now) nextUpdate.setDate(nextUpdate.getDate() + 1);
+
+      timeoutId = setTimeout(() => {
+        void reloadWithCacheClear();
+      }, nextUpdate.getTime() - now.getTime());
+    }
+
+    scheduleNextUpdate();
+    return () => clearTimeout(timeoutId);
+  }, []);
+  // useEffect(() => {
+  //   let timeoutId: ReturnType<typeof setTimeout>;
+
+  //   function scheduleNextUpdate(): void {
+  //     const now = new Date();
+  //     const nextUpdate = new Date(now);
+  //     nextUpdate.setHours(8, 0, 0, 0);
+  //     if (nextUpdate <= now) nextUpdate.setDate(nextUpdate.getDate() + 1);
+
+  //     timeoutId = setTimeout(() => {
+  //       setDiaryDate(getDiaryToday());
+  //       scheduleNextUpdate();
+  //     }, nextUpdate.getTime() - now.getTime());
+  //   }
+
+  //   scheduleNextUpdate();
+  //   return () => clearTimeout(timeoutId);
+  // }, [setDiaryDate]);
+
   useEffect(() => {
     const dateButtons = document.querySelectorAll(`.${styles.dateButton}`);
     dateButtons.forEach((button: Element) => {

@@ -1,14 +1,14 @@
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
-import { DEFAULT_DEPARTMENT } from "../../../shared/config/config";
 import { getDiaryToday } from "../../../shared/lib/getDiaryIsoDate";
+import { getInitialDepartment } from "../../../shared/lib/restoreDepartment";
 import Department from "../../../shared/types/Department";
 import { ISODate } from "../../../shared/types/ISODateStrings";
 
 import { MonitorState } from "./MonitorContextValue";
 
 const initialState: MonitorState = {
-  department: DEFAULT_DEPARTMENT,
+  department: getInitialDepartment("monitor"),
   diaryDate: getDiaryToday(),
 };
 

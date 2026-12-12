@@ -1,5 +1,6 @@
-import styles from "../../../shared/ui/Table.module.css";
 import PatientInfoResponse from "../model/PatientInfoResponse";
+
+import styles from "./ExtraInfo.module.css";
 
 type ExtraInfoPatientProps = {
   patient: PatientInfoResponse;

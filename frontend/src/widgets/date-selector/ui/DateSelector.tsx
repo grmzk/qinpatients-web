@@ -1,8 +1,8 @@
 import { SyntheticEvent, useEffect } from "react";
 
-import { getDiaryToday, getDiaryYesterday } from "../lib/getDiaryIsoDate";
-import { reloadWithCacheClear } from "../lib/reloadWithCacheClear";
-import { ISODate, isISODate, shiftISODate } from "../types/ISODateStrings";
+import { getDiaryToday, getDiaryYesterday } from "../../../shared/lib/getDiaryIsoDate";
+import { reloadWithCacheClear } from "../../../shared/lib/reloadWithCacheClear";
+import { ISODate, isISODate, shiftISODate } from "../../../shared/types/ISODateStrings";
 
 import styles from "./DateSelector.module.css";
 

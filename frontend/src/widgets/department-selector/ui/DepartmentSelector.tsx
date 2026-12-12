@@ -1,5 +1,5 @@
-import DEPARTMENTS from "../config/departments";
-import Department, { isDepartment } from "../types/Department";
+import DEPARTMENTS from "../../../shared/config/departments";
+import Department, { isDepartment } from "../../../shared/types/Department";
 
 import styles from "./DepartmentSelector.module.css";
 

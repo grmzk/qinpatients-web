@@ -5,9 +5,9 @@ import { patientApi, SummaryResponse } from "../../../entities/patient";
 import { DATE_INPUT_DELAY, SUMMARY_UPDATE_INTERVAL } from "../../../shared/config/config";
 import Department from "../../../shared/types/Department";
 import { ISODate } from "../../../shared/types/ISODateStrings";
-import DateSelector from "../../../shared/ui/DateSelector";
-import DepartmentSelector from "../../../shared/ui/DepartmentSelector";
 import MainContentLayout from "../../../shared/ui/layouts/MainContentLayout";
+import DateSelector from "../../../widgets/date-selector";
+import DepartmentSelector from "../../../widgets/department-selector";
 import { setDepartmentMonitor, setDiaryDateMonitor } from "../model/monitorSlice";
 
 import MonitorTable from "./MonitorTable";

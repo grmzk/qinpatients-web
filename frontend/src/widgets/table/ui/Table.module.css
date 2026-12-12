@@ -25,36 +25,6 @@ tr.extraInfoSelectedRow > td {
   background-color: #d7d2cc;
 }
 
-.inpatient {
-  color: #00f;
-}
-
-.reanimation {
-  color: #aa0000;
-}
-
-.discharged {
-  color: #000;
-  background-color: #8a8f93;
-}
-
-.death {
-  color: #fff;
-  background-color: #000;
-}
-
-.processing {
-  background-color: white;
-}
-
-.toOtherDepartment {
-  background-color: #8a8f93;
-}
-
-.fromOtherDepartment {
-  background-color: #c2c0bc;
-}
-
 .extraInfo {
   color: #061f34;
   background-color: #f4ebe2;
@@ -104,12 +74,6 @@ tr.extraInfoSelectedRow > td {
 
 .extraInfoContent > div u {
   font-size: 110%;
-}
-
-.extraInfoContentTitle {
-  font-size: 115%;
-  text-align: center;
-  margin-bottom: 0.5em;
 }
 
 .extraInfoContent > div + div::before {

@@ -10,8 +10,7 @@ import {
 } from "../../../entities/patient";
 import { addEditorTab } from "../../../features/editor";
 import { ContentOfTableContent, TableContent } from "../../../shared/types/TableContent";
-import Table from "../../../shared/ui/Table";
-import styles from "../../../shared/ui/Table.module.css";
+import Table, { rowStatusStyles as styles } from "../../../widgets/table";
 
 type PatientHistoryTableProps = {
   patientInfo: PatientInfoResponse | undefined;

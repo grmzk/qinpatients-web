@@ -1,11 +1,10 @@
 import { Fragment, ReactElement, useEffect, useState } from "react";
 
-import formatToLocaleDate from "../lib/formatToLocaleDate";
-import { isISODate, isISODateTime } from "../types/ISODateStrings";
-import { isRuDateTime, parseRuDateTime } from "../types/RuDateStrings";
-import { TableContent } from "../types/TableContent";
-
-import Loader from "./Loader";
+import formatToLocaleDate from "../../../shared/lib/formatToLocaleDate";
+import { isISODate, isISODateTime } from "../../../shared/types/ISODateStrings";
+import { isRuDateTime, parseRuDateTime } from "../../../shared/types/RuDateStrings";
+import { TableContent } from "../../../shared/types/TableContent";
+import Loader from "../../../shared/ui/Loader";
 
 import styles from "./Table.module.css";
 

@@ -1,7 +1,8 @@
 import { Fragment } from "react";
 
-import styles from "../../../shared/ui/Table.module.css";
 import CaseDiseaseResponse from "../model/CaseDiseaseResponse";
+
+import styles from "./ExtraInfo.module.css";
 
 type ExtraInfoOutpatientProps = {
   case_disease: CaseDiseaseResponse;

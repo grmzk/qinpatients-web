@@ -28,7 +28,14 @@ src/
 │           └── Editor.tsx
 │
 ├── widgets/                         # 🧩 Комбинированные компоненты
-│   └── (пусто для расширения)
+│   ├── table/
+│   │   ├── index.ts                 # Public API
+│   │   └── ui/
+│   │       ├── Table.tsx
+│   │       ├── Table.module.css
+│   │       └── TableRowStatus.module.css
+│   ├── date-selector/
+│   └── department-selector/
 │
 ├── features/                        # ⚡ Бизнес-логика/фичи
 │   ├── editor/
@@ -67,10 +74,7 @@ src/
 └── shared/                          # 🔧 Переиспользуемое
     ├── ui/                          # UI Kit
     │   ├── Button.tsx
-    │   ├── Table.tsx
-    │   ├── Table.module.css
     │   ├── Loader.tsx
-    │   ├── DepartmentSelector.tsx
     │   └── index.ts
     ├── lib/                         # Утилиты
     │   ├── capitalizeString.ts
@@ -94,7 +98,7 @@ src/
 ```typescript
 // patient/ui/ExtraInfoPatient.tsx
 import { formatToLocaleDate } from "@/shared/lib/formatToLocaleDate";
-import styles from "@/shared/ui/Table.module.css";
+import styles from "./ExtraInfo.module.css";
 ```
 
 **Из entities:**
@@ -132,6 +136,9 @@ import { SearchTable } from "@/pages/search"; // ❌ features не могут и
 
 // pages/search/index.ts
 import { App } from "@/app"; // ❌ pages не могут импортировать app!
+
+// widgets/table/ui/Table.tsx
+import { HeaderMenu } from "@/widgets/header"; // ❌ слайсы одного слоя не могут импортировать друг друга!
 ```
 
 ## Как структурировать новый слой/фичу

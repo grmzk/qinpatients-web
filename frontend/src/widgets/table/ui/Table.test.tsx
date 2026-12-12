@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 
-import { TableContent } from "../types/TableContent";
+import { TableContent } from "../../../shared/types/TableContent";
 
 import Table from "./Table";
 

@@ -12,7 +12,7 @@ import { getDiaryToday, getDiaryYesterday } from "../../../shared/lib/getDiaryIs
 import Department from "../../../shared/types/Department";
 import { ISODate, isISODate } from "../../../shared/types/ISODateStrings";
 import { SearchQuery } from "../../../shared/types/SearchQuery";
-import DepartmentSelector from "../../../shared/ui/DepartmentSelector";
+import DepartmentSelector from "../../../widgets/department-selector";
 
 import styles from "./SearchForm.module.css";
 

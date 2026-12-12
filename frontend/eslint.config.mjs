@@ -4,6 +4,8 @@ import boundaries from "eslint-plugin-boundaries";
 import importPlugin from "eslint-plugin-import";
 
 const appFiles = ["src/**/*.ts", "src/**/*.tsx"];
+// Ordered from the lowest layer to the highest; slices cannot import other slices of the same layer
+const sliceLayers = ["entities", "features", "widgets", "pages"];
 const compat = new FlatCompat({
   baseDirectory: import.meta.dirname,
   recommendedConfig: js.configs.recommended,
@@ -34,36 +36,9 @@ export default [
     settings: {
       react: { version: "detect" },
       "boundaries/elements": [
-        {
-          type: "shared",
-          pattern: "src/shared/**/*",
-          capture: ["elementType", "elementName"],
-        },
-        {
-          type: "entities",
-          pattern: "src/entities/**/*",
-          capture: ["elementType", "elementName"],
-        },
-        {
-          type: "features",
-          pattern: "src/features/**/*",
-          capture: ["elementType", "elementName"],
-        },
-        {
-          type: "widgets",
-          pattern: "src/widgets/**/*",
-          capture: ["elementType", "elementName"],
-        },
-        {
-          type: "pages",
-          pattern: "src/pages/**/*",
-          capture: ["elementType", "elementName"],
-        },
-        {
-          type: "app",
-          pattern: "src/app/**/*",
-          capture: ["elementType", "elementName"],
-        },
+        ...sliceLayers.map((layer) => ({ type: layer, pattern: `src/${layer}/*`, capture: ["slice"] })),
+        { type: "shared", pattern: "src/shared" },
+        { type: "app", pattern: "src/app" },
       ],
     },
     rules: {
@@ -72,51 +47,17 @@ export default [
         {
           default: "disallow",
           policies: [
-            {
-              from: [{ element: { type: "shared" } }],
-              allow: [{ to: { element: { type: "shared" } } }],
-            },
-            {
-              from: [{ element: { type: "entities" } }],
-              allow: [{ to: { element: { type: "shared" } } }, { to: { element: { type: "entities" } } }],
-            },
-            {
-              from: [{ element: { type: "features" } }],
+            { from: [{ element: { type: "shared" } }], allow: [{ to: { element: { type: "shared" } } }] },
+            ...sliceLayers.map((layer, index) => ({
+              from: [{ element: { type: layer } }],
               allow: [
-                { to: { element: { type: "shared" } } },
-                { to: { element: { type: "entities" } } },
-                { to: { element: { type: "features" } } },
+                { to: { element: { type: ["shared", ...sliceLayers.slice(0, index)] } } },
+                { to: { element: { type: layer, captured: { slice: "{{ from.element.captured.slice }}" } } } },
               ],
-            },
-            {
-              from: [{ element: { type: "widgets" } }],
-              allow: [
-                { to: { element: { type: "shared" } } },
-                { to: { element: { type: "entities" } } },
-                { to: { element: { type: "features" } } },
-                { to: { element: { type: "widgets" } } },
-              ],
-            },
-            {
-              from: [{ element: { type: "pages" } }],
-              allow: [
-                { to: { element: { type: "shared" } } },
-                { to: { element: { type: "entities" } } },
-                { to: { element: { type: "features" } } },
-                { to: { element: { type: "widgets" } } },
-                { to: { element: { type: "pages" } } },
-              ],
-            },
+            })),
             {
               from: [{ element: { type: "app" } }],
-              allow: [
-                { to: { element: { type: "shared" } } },
-                { to: { element: { type: "entities" } } },
-                { to: { element: { type: "features" } } },
-                { to: { element: { type: "widgets" } } },
-                { to: { element: { type: "pages" } } },
-                { to: { element: { type: "app" } } },
-              ],
+              allow: [{ to: { element: { type: ["shared", ...sliceLayers, "app"] } } }],
             },
           ],
         },

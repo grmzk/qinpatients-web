@@ -13,8 +13,7 @@ import {
 import CurrentMovementResponse from "../../../entities/patient/model/CurrentMovement";
 import Department from "../../../shared/types/Department";
 import { ContentOfTableContent, TableContent } from "../../../shared/types/TableContent";
-import Table from "../../../shared/ui/Table";
-import styles from "../../../shared/ui/Table.module.css";
+import Table, { rowStatusStyles as styles } from "../../../widgets/table";
 
 type InpatientsTableProps = {
   department: Department;

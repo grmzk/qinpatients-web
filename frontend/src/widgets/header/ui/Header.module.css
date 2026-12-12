@@ -24,6 +24,26 @@
   padding-right: 0.5em;
 }
 
+.text {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+}
+
+.version {
+  display: inline-block;
+  height: 0.65em;
+  font-size: 0.65em;
+  font-weight: bold;
+  text-shadow: black 1px 1px 1px;
+  color: #5a6771;
+  text-align: right;
+  align-self: flex-end;
+}
+
 .logo {
   display: inline-block;
   width: 3em;

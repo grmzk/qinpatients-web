@@ -304,6 +304,9 @@ class CaseDisease:
             "doctor": (
                 self.admission_doctor.title() if self.admission_doctor else ""
             ),
+            "inpatient_doctor": (
+                self.inpatient_doctor.title() if self.inpatient_doctor else ""
+            ),
             "result": self.get_admission_result(),
             "is_reanimation": self.is_reanimation_hole(),
             "is_reanimation_death": self.is_reanimation_hole_death(),

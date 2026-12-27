@@ -67,6 +67,14 @@ function ExtraInfoInpatient({ case_disease }: ExtraInfoInpatientProps) {
             ))}
           </>
         )}
+        {case_disease.inpatient_doctor && (
+          <>
+            <br />
+            <u>Лечащий врач:</u>
+            <br />
+            {case_disease.inpatient_doctor?.toUpperCase()}
+          </>
+        )}
         {case_disease.is_inpatient && (
           <>
             <br />

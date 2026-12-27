@@ -38,6 +38,7 @@ type CaseDiseaseResponse = {
   inpatient_id: number | "";
   inpatient_department: string;
   doctor: string;
+  inpatient_doctor: string;
   result: string;
   is_reanimation: boolean;
   is_reanimation_death: boolean;

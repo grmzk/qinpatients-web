@@ -508,6 +508,7 @@ const initialState: EditorState = {
         inpatient_id: 13221,
         inpatient_department: "ТРАВМАТОЛОГИЯ",
         doctor: "Поздеев Максим Владимирович",
+        inpatient_doctor: "Жильцов Сергей Георгиевич",
         result: "ГОСПИТАЛИЗАЦИЯ [ТРАВМАТОЛОГИЯ]",
         is_reanimation: false,
         is_reanimation_death: false,
